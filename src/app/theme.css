@@ -1,16 +1,21 @@
 /* ---------------------------------------------------------------------------
-   IDENTITY SEAM
-   This file is rewritten wholesale for every app by the taste skill.
+   IDENTITY SEAM - Fridge Amnesty
+   Municipal carbon-copy form. Pale duplicate-form paper, ink-blue type,
+   a stamp red for refusals and an institutional green for pardons.
+   Dark mode is not a token swap: the paper becomes a night-shift desk,
+   green-grey paper turns to ink-blue, and the lamp is amber.
+
    Nothing else in the app hardcodes a colour, a font, or a radius.
    If you find yourself adding a hex code in a component, it belongs here.
    --------------------------------------------------------------------------- */
 
 :root {
-  /* Type — replaced per app */
-  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Type */
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-body: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-stamp: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* Type scale — a real scale, not arbitrary sizes */
+  /* Type scale - a real scale, not arbitrary sizes */
   --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.13rem);
   --step-1: clamp(1.2rem, 1.13rem + 0.35vw, 1.41rem);
@@ -18,7 +23,7 @@
   --step-3: clamp(1.73rem, 1.56rem + 0.85vw, 2.2rem);
   --step-4: clamp(2.07rem, 1.83rem + 1.2vw, 2.75rem);
 
-  /* Spacing rhythm — everything is a multiple of these */
+  /* Spacing rhythm - everything is a multiple of these */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -28,13 +33,100 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* Motion — replaced per app */
+  /* Motion - a rubber stamp lands, it does not float */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 150ms;
-  --dur-base: 250ms;
-  --dur-slow: 400ms;
+  --ease-stamp: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 380ms;
 
-  --radius: 0.625rem;
+  /* Official paperwork does not have rounded corners */
+  --radius: 0.1875rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Palette.
+
+   globals.css imports this file and THEN declares its own :root/.dark
+   shadcn defaults, so a plain :root here would lose the cascade on equal
+   specificity. :root:root and :root.dark outrank them without touching
+   globals.css, which keeps identity in this one file as intended.
+   --------------------------------------------------------------------------- */
+
+:root:root {
+  /* Duplicate-form paper: pale, faintly green, never white */
+  --background: oklch(0.958 0.014 115);
+  --foreground: oklch(0.235 0.028 255);
+
+  /* The ruling itself sits on cleaner stock than the desk */
+  --card: oklch(0.988 0.007 110);
+  --card-foreground: oklch(0.235 0.028 255);
+  --popover: oklch(0.988 0.007 110);
+  --popover-foreground: oklch(0.235 0.028 255);
+
+  /* Registry ink */
+  --primary: oklch(0.315 0.055 255);
+  --primary-foreground: oklch(0.972 0.012 110);
+
+  --secondary: oklch(0.915 0.016 115);
+  --secondary-foreground: oklch(0.3 0.03 255);
+  --muted: oklch(0.925 0.014 115);
+  --muted-foreground: oklch(0.475 0.022 145);
+  --accent: oklch(0.895 0.028 145);
+  --accent-foreground: oklch(0.3 0.045 150);
+
+  --destructive: oklch(0.505 0.196 27);
+
+  /* Printed form rules are meant to be seen */
+  --border: oklch(0.815 0.022 118);
+  --input: oklch(0.845 0.02 118);
+  --ring: oklch(0.5 0.09 150);
+
+  /* Verdict semantics */
+  --verdict-cleared: oklch(0.47 0.104 150);
+  --verdict-cleared-bg: oklch(0.905 0.04 150);
+  --verdict-refused: oklch(0.505 0.196 27);
+  --verdict-refused-bg: oklch(0.915 0.045 27);
+  --stamp-ink: oklch(0.505 0.196 27);
+
+  /* Faint ruled lines, the way duplicate forms are printed */
+  --rule-tint: oklch(0.5 0.03 150 / 0.1);
+}
+
+:root.dark {
+  /* Night shift at the registry. Ink blue, not grey. */
+  --background: oklch(0.188 0.021 255);
+  --foreground: oklch(0.935 0.018 95);
+
+  --card: oklch(0.248 0.025 256);
+  --card-foreground: oklch(0.945 0.016 95);
+  --popover: oklch(0.248 0.025 256);
+  --popover-foreground: oklch(0.945 0.016 95);
+
+  /* The desk lamp */
+  --primary: oklch(0.845 0.115 82);
+  --primary-foreground: oklch(0.22 0.035 70);
+
+  --secondary: oklch(0.298 0.026 256);
+  --secondary-foreground: oklch(0.93 0.016 95);
+  --muted: oklch(0.285 0.024 256);
+  --muted-foreground: oklch(0.715 0.024 250);
+  --accent: oklch(0.325 0.045 160);
+  --accent-foreground: oklch(0.9 0.09 155);
+
+  --destructive: oklch(0.655 0.185 27);
+
+  --border: oklch(0.395 0.028 256);
+  --input: oklch(0.36 0.028 256);
+  --ring: oklch(0.72 0.13 155);
+
+  --verdict-cleared: oklch(0.775 0.135 155);
+  --verdict-cleared-bg: oklch(0.315 0.055 158);
+  --verdict-refused: oklch(0.7 0.17 28);
+  --verdict-refused-bg: oklch(0.315 0.075 25);
+  --stamp-ink: oklch(0.7 0.17 28);
+
+  --rule-tint: oklch(0.85 0.03 95 / 0.09);
 }
 
 /* Respect the user's setting. Never animate past this. */
@@ -63,4 +155,61 @@ h3 {
 
 p {
   text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------------------
+   Identity utilities. Used by name in components so no component ever
+   names a colour of its own.
+   --------------------------------------------------------------------------- */
+
+/* Reference numbers, stamps, tick boxes: the machine-typed parts of a form */
+.font-stamp {
+  font-family: var(--font-stamp);
+  font-feature-settings: "tnum" 1;
+}
+
+/* The faint horizontal ruling printed on carbon-copy stationery */
+.paper-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--space-8) - 1px),
+    var(--rule-tint) calc(var(--space-8) - 1px),
+    var(--rule-tint) var(--space-8)
+  );
+}
+
+/* A stamp lands slightly crooked and slightly too hard */
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-in {
+    animation: stamp-in var(--dur-slow) var(--ease-stamp) backwards;
+  }
+
+  .ruling-in {
+    animation: ruling-in var(--dur-base) var(--ease-out) backwards;
+  }
+}
+
+/* The resting tilt lives on the element as `rotate`, so the keyframes only
+   animate `transform` and land on the identity. The two compose. */
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.5) rotate(-7deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ruling-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

@@ -43,3 +43,6 @@ next-env.d.ts
 # Supabase CLI local state (created by `supabase link`)
 supabase/.temp
 supabase/.branches
+
+# browser verification output
+.verify/
